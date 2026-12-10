@@ -5,7 +5,7 @@ py -m venv .venv
 .venv\Scripts\Activate.ps1
 pip install django
 django-admin startproject project .
-python manage.py startapp nameapp .
+python manage.py startapp nameapp
 ```
 
 # Configurar o Git
@@ -28,4 +28,18 @@ git add .
 git commit -m "Mensagem"
 git remote add origin URL_DO_GIT
 git push -u origin main
+```
+
+# Migrando a base de dados do Django
+
+```bash
+python manage.py makemigrations
+python manage.py migrate
+```
+
+# Criando e modificando a senha de um super usuário Django
+
+```bash
+python manage.py createsuperuser
+python manage.py changepassword USERNAME
 ```
