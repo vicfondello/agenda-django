@@ -59,6 +59,8 @@ coverage.xml
 *.pyc
 __pycache__
 db.sqlite3
+static/
+media/
 
 # Sphinx documentation
 docs/_build/
