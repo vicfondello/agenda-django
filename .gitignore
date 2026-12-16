@@ -61,6 +61,7 @@ __pycache__
 db.sqlite3
 static/
 media/
+project/local_settings.py
 
 # Sphinx documentation
 docs/_build/
