@@ -17,7 +17,14 @@ class ContactForm(forms.ModelForm):
 
     class Meta:
         model = Contact
-        fields = ("first_name", "last_name", "phone")
+        fields = (
+            "first_name",
+            "last_name",
+            "phone",
+            "email",
+            "description",
+            "category",
+        )
 
     def clean(self) -> dict[str, Any]:
         cleaned_data = self.cleaned_data
@@ -31,10 +38,6 @@ class ContactForm(forms.ModelForm):
                     "Nome e sobrenome não podem ser iguais", code="invalid"
                 ),
             )
-
-        self.add_error(
-            "first_name", ValidationError("Mensagem de erro", code="invalid")
-        )
 
         return super().clean()
 
