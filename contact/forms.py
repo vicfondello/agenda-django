@@ -15,6 +15,9 @@ class ContactForm(forms.ModelForm):
         help_text="Texto ajuda",
     )
 
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+
     class Meta:
         model = Contact
         fields = (
