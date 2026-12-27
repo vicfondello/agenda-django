@@ -7,16 +7,7 @@ from contact.models import Contact
 
 
 class ContactForm(forms.ModelForm):
-    first_name = forms.CharField(
-        widget=forms.TextInput(
-            attrs={"class": "classe-a", "placeholder": "Escreva aqui"}
-        ),
-        label="Nome",
-        help_text="Texto ajuda",
-    )
-
-    def __init__(self, *args, **kwargs):
-        super().__init__(*args, **kwargs)
+    picture = forms.ImageField(widget=forms.FileInput(attrs={"accept": "image/*"}))
 
     class Meta:
         model = Contact
@@ -27,6 +18,7 @@ class ContactForm(forms.ModelForm):
             "email",
             "description",
             "category",
+            "picture",
         )
 
     def clean(self) -> dict[str, Any]:
